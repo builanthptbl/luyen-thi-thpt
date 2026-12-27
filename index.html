@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Phuong Lan English Practice - online English test builder">
+  <title>PHUONG LAN ENGLISH PRACTICE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="timer" id="timer">⏱ <span>50:00</span></div>
+    <div class="brand">
+      <small>LUYỆN THI THPT QG</small>
+      <strong>🔥 Chinh phục điểm 8+ Tiếng Anh dễ dàng!</strong>
+    </div>
+    <button class="icon-btn" id="resetBtn" title="Reset test">↻</button>
+  </header>
+
+  <main>
+    <section class="toolbar">
+      <div>
+        <h1 id="testTitle">English Practice Test</h1>
+        <p id="testDescription">Upload a PDF to create an editable online test.</p>
+      </div>
+      <div class="toolbar-actions">
+        <label class="upload-btn" for="pdfInput">＋ Upload PDF</label>
+        <input id="pdfInput" type="file" accept="application/pdf,.pdf" hidden>
+        <button class="secondary-btn" id="sampleBtn">Load sample test</button>
+        <button class="secondary-btn" id="settingsBtn">Test settings</button>
+      </div>
+    </section>
+
+    <section class="setup-panel" id="setupPanel">
+      <div class="setup-copy">
+        <h2>Create a test from your PDF</h2>
+        <p>Select a text-based PDF. The website extracts text in your browser; you can review and correct the questions before publishing. Your PDF is not uploaded to a server.</p>
+      </div>
+      <div class="setup-controls">
+        <label class="upload-drop" for="pdfInput">
+          <span class="upload-symbol">⇧</span>
+          <strong>Choose a PDF file</strong>
+          <small>Best with selectable text PDFs (not scanned images)</small>
+        </label>
+        <div class="setup-links">
+          <button class="text-btn" id="showInstructions">How does PDF import work?</button>
+          <span id="importStatus" role="status"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="editor-panel" id="editorPanel" hidden>
+      <div class="editor-heading">
+        <div><h2>Question editor</h2><p>Review the extracted content and enter the answer key before students take the test.</p></div>
+        <div class="editor-actions">
+          <button class="secondary-btn" id="addQuestionBtn">＋ Add question</button>
+          <button class="secondary-btn" id="exportBtn">Export test JSON</button>
+          <label class="secondary-btn file-label" for="jsonInput">Import test JSON</label>
+          <input id="jsonInput" type="file" accept=".json,application/json" hidden>
+          <button class="primary-btn" id="saveTestBtn">Save test in this browser</button>
+        </div>
+      </div>
+      <div class="editor-grid">
+        <div>
+          <label class="field-label" for="editTitle">Test title</label>
+          <input id="editTitle" class="text-input" value="English Practice Test">
+        </div>
+        <div>
+          <label class="field-label" for="editMinutes">Time limit (minutes)</label>
+          <input id="editMinutes" class="text-input" type="number" min="1" max="300" value="50">
+        </div>
+      </div>
+      <div id="questionEditor" class="question-editor"></div>
+    </section>
+
+    <section class="exam-layout" id="examLayout">
+      <div class="passage-pane">
+        <div class="part-heading">
+          <strong id="partTitle">Part 1: Guided Cloze Test</strong>
+          <button class="small-x" id="hidePassage" title="Hide passage">×</button>
+        </div>
+        <p class="instruction" id="partInstruction">Read the text and choose the best answer for each question.</p>
+        <article id="passageText" class="passage-text">
+          Upload a PDF or load the sample test to begin. After importing, review the extracted questions in the Question editor.
+        </article>
+        <div class="source-note" id="sourceNote"></div>
+      </div>
+      <div class="questions-pane">
+        <div class="question-list" id="questionList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="part-nav" id="partNav"></div>
+    <div class="progress" id="progress">0 / 0 answered</div>
+    <div class="bottom-actions">
+      <button class="secondary-btn" id="reviewBtn">Review</button>
+      <button class="primary-btn" id="submitBtn">✓ Check Answers</button>
+    </div>
+  </footer>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-content">
+      <h2>Test settings</h2>
+      <label class="field-label" for="settingMinutes">Time limit (minutes)</label>
+      <input id="settingMinutes" class="text-input" type="number" min="1" max="300" value="50">
+      <label class="check-line"><input id="shuffleSetting" type="checkbox"> Shuffle question order</label>
+      <label class="check-line"><input id="showKeySetting" type="checkbox"> Show answers after submission</label>
+      <div class="dialog-actions">
+        <button class="secondary-btn" value="cancel">Cancel</button>
+        <button class="primary-btn" id="applySettings" value="ok">Apply</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="resultDialog">
+    <div class="dialog-content">
+      <h2>Your result</h2>
+      <div class="result-score" id="resultScore">0%</div>
+      <p id="resultText"></p>
+      <div id="resultDetails"></div>
+      <div class="dialog-actions"><button class="primary-btn" id="closeResult">Close</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="helpDialog">
+    <div class="dialog-content">
+      <h2>Importing a PDF</h2>
+      <ol>
+        <li>Choose a PDF with selectable text.</li>
+        <li>The browser extracts the text locally. It does not send your document to a server.</li>
+        <li>The importer looks for numbered questions and options labelled A–D.</li>
+        <li>Open <b>Question editor</b> to correct any extraction errors and enter the correct answer for each item.</li>
+        <li>Save the test in this browser or export it as JSON. Uploading this website to GitHub does not automatically upload your PDF or test data.</li>
+      </ol>
+      <p class="notice">Scanned/image-only PDFs need OCR first. Complex layouts, columns, tables and passages may need manual correction. Always verify every question and answer key before assigning a test.</p>
+      <div class="dialog-actions"><button class="primary-btn" id="closeHelp">Got it</button></div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
