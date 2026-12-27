@@ -1,6 +1,85 @@
 {
-  "title": "English Practice Test",
+  "title": "World Book and Copyright Day",
   "minutes": 50,
-  "passage": "Your published test passage will appear here.",
-  "questions": []
+  "passage": "Celebrate World Book and Copyright Day with Us!\n\nEvery year on 23 April, people around the world celebrate World Book and Copyright Day, an event (1) _____ UNESCO first organised in 1995 to promote reading, publishing and copyright. The date is symbolic for world literature because several great writers, including William Shakespeare and Miguel de Cervantes, died on 23 April 1616.\n\nTo join the celebration, our school library will hold a book fair on 23 April 2027. Two local writers will (2) _____ a talk about their latest novels, and all activities are free of (3) _____. Visitors can also enjoy an exhibition of short stories and poems (4) _____ by our own students.\n\nTeachers, parents and book (5) _____ are all welcome. If you would like to join our 30-day reading challenge, please (6) _____ at the library before 20 April.",
+  "questions": [
+    {
+      "id": 1,
+      "part": "Part 1",
+      "prompt": "(1) _____",
+      "options": {
+        "A": "who",
+        "B": "which",
+        "C": "whom",
+        "D": "whose"
+      },
+      "correct": "B",
+      "explanation": "Which refers to the event."
+    },
+    {
+      "id": 2,
+      "part": "Part 1",
+      "prompt": "(2) _____",
+      "options": {
+        "A": "give",
+        "B": "do",
+        "C": "make",
+        "D": "take"
+      },
+      "correct": "A",
+      "explanation": "The collocation is give a talk."
+    },
+    {
+      "id": 3,
+      "part": "Part 1",
+      "prompt": "(3) _____",
+      "options": {
+        "A": "price",
+        "B": "cost",
+        "C": "charge",
+        "D": "fee"
+      },
+      "correct": "C",
+      "explanation": "Free of charge is the correct expression."
+    },
+    {
+      "id": 4,
+      "part": "Part 1",
+      "prompt": "(4) _____",
+      "options": {
+        "A": "write",
+        "B": "wrote",
+        "C": "writing",
+        "D": "written"
+      },
+      "correct": "D",
+      "explanation": "Written by our students is a reduced passive relative clause."
+    },
+    {
+      "id": 5,
+      "part": "Part 1",
+      "prompt": "(5) _____",
+      "options": {
+        "A": "lovers",
+        "B": "likes",
+        "C": "fans",
+        "D": "friends"
+      },
+      "correct": "A",
+      "explanation": "Book lovers is the natural collocation."
+    },
+    {
+      "id": 6,
+      "part": "Part 1",
+      "prompt": "(6) _____",
+      "options": {
+        "A": "apply",
+        "B": "register",
+        "C": "attend",
+        "D": "join"
+      },
+      "correct": "B",
+      "explanation": "Register at the library means sign up."
+    }
+  ]
 }
